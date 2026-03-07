@@ -1,6 +1,8 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Product, CollectionTheme } from "@/data/products";
+import { productCardRefs } from "@/components/FloatingBubbles";
 
 const themeAccent: Record<CollectionTheme, string> = {
   rose: "from-rose/20 to-rose-light/40",
@@ -14,13 +16,31 @@ const themeBorder: Record<CollectionTheme, string> = {
   teal: "border-teal/20 hover:border-teal/40",
 };
 
+const themeGlow: Record<CollectionTheme, string> = {
+  rose: "shadow-[0_0_20px_hsl(8_55%_62%/0.3)]",
+  sage: "shadow-[0_0_20px_hsl(152_25%_55%/0.3)]",
+  teal: "shadow-[0_0_20px_hsl(185_50%_48%/0.3)]",
+};
+
 const ProductCard = ({ product }: { product: Product }) => {
   const navigate = useNavigate();
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // Register this card so bubbles can find it
+  useEffect(() => {
+    if (cardRef.current) {
+      productCardRefs.set(product.id, cardRef.current);
+    }
+    return () => {
+      productCardRefs.delete(product.id);
+    };
+  }, [product.id]);
 
   return (
-    <motion.button
+    <motion.div
+      ref={cardRef}
       onClick={() => navigate(`/product/${product.id}`)}
-      className={`group relative w-full flex flex-col items-center p-6 rounded-3xl border bg-gradient-to-b ${themeAccent[product.theme]} ${themeBorder[product.theme]} backdrop-blur-sm transition-all duration-300`}
+      className={`group relative w-full flex flex-col items-center p-6 rounded-3xl border bg-gradient-to-b ${themeAccent[product.theme]} ${themeBorder[product.theme]} backdrop-blur-sm cursor-pointer transition-all duration-300`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -28,9 +48,6 @@ const ProductCard = ({ product }: { product: Product }) => {
       whileHover={{ y: -4 }}
       transition={{ duration: 0.5 }}
     >
-      {/* Glow */}
-      <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl bg-gradient-to-b from-transparent to-background/20" />
-
       <motion.img
         src={product.image}
         alt={`${product.name} ${product.type}`}
@@ -44,7 +61,7 @@ const ProductCard = ({ product }: { product: Product }) => {
       </p>
       <h3 className="font-display text-lg text-foreground mb-1">{product.type}</h3>
       <p className="font-display text-base text-gold-dark">${product.price.toFixed(2)}</p>
-    </motion.button>
+    </motion.div>
   );
 };
 
