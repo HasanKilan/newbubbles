@@ -11,7 +11,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
-      <FloatingBubbles count={25} />
+      <FloatingBubbles />
 
       {/* Header */}
       <motion.header

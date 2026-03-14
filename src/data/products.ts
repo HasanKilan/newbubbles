@@ -1,15 +1,21 @@
-import roseMist from "@/assets/rose-mirage-mist.png";
-import roseElixir from "@/assets/rose-mirage-elixir.png";
-import roseLotion from "@/assets/rose-mirage-lotion.png";
-import roseCream from "@/assets/rose-mirage-cream.png";
-import mangoScrub from "@/assets/mango-desire-scrub.png";
-import mangoGel from "@/assets/mango-desire-gel.png";
-import mangoLotion from "@/assets/mango-desire-lotion.png";
-import mangoMist from "@/assets/mango-desire-mist.png";
-import libertyScrub from "@/assets/liberty-aura-scrub.png";
-import libertyGel from "@/assets/liberty-aura-gel.png";
+import roseMist from "@/assets/rose-mirage-mist.webp";
+import roseElixir from "@/assets/rose-mirage-elixir.webp";
+import roseLotion from "@/assets/rose-mirage-lotion.webp";
+import roseCream from "@/assets/rose-mirage-cream.webp";
+import mangoScrub from "@/assets/mango-desire-scrub.webp";
+import mangoGel from "@/assets/mango-desire-gel.webp";
+import mangoLotion from "@/assets/mango-desire-lotion.webp";
+import mangoMist from "@/assets/mango-desire-mist.webp";
+import libertyScrub from "@/assets/liberty-aura-scrub.webp";
+import libertyGel from "@/assets/liberty-aura-gel.webp";
+import libertyLotion from "@/assets/liberty-aura-lotion.webp";
+import libertyMist from "@/assets/liberty-aura-mist.webp";
+import amberScrub from "@/assets/amber-majesty-scrub.webp";
+import amberLotion from "@/assets/amber-majesty-lotion.webp";
+import amberGel from "@/assets/amber-majesty-gel.webp";
+import amberMist from "@/assets/amber-majesty-mist.webp";
 
-export type CollectionTheme = "rose" | "sage" | "teal";
+export type CollectionTheme = "rose" | "sage" | "teal" | "amber";
 
 export interface Product {
   id: string;
@@ -123,10 +129,71 @@ export const products: Product[] = [
     image: libertyGel,
     description: "Invigorating shower gel with marine extracts and cool mint. Transforms your shower into a rejuvenating spa ritual.",
   },
+  {
+    id: "liberty-lotion",
+    name: "Liberty Aura",
+    type: "Body Lotion",
+    collection: "Liberty Aura",
+    theme: "teal",
+    price: 34.99,
+    image: libertyLotion,
+    description: "Silky body lotion enriched with ocean minerals and aloe vera. Deeply hydrates while leaving a cool, refreshing sensation.",
+  },
+  {
+    id: "liberty-mist",
+    name: "Liberty Aura",
+    type: "Body Mist",
+    collection: "Liberty Aura",
+    theme: "teal",
+    price: 29.99,
+    image: libertyMist,
+    description: "A refreshing burst of ocean breeze and crisp citrus notes. This body mist leaves you feeling invigorated and free.",
+  },
+  {
+    id: "amber-scrub",
+    name: "Amber Majesty",
+    type: "Body Scrub",
+    collection: "Amber Majesty",
+    theme: "amber",
+    price: 27.99,
+    image: amberScrub,
+    description: "Luxurious amber-infused sugar scrub with golden honey crystals. Gently exfoliates for skin that glows with warmth and radiance.",
+  },
+  {
+    id: "amber-lotion",
+    name: "Amber Majesty",
+    type: "Body Lotion",
+    collection: "Amber Majesty",
+    theme: "amber",
+    price: 34.99,
+    image: amberLotion,
+    description: "Rich body lotion with warm amber extract and shea butter. Melts into skin for deep nourishment and an intoxicating scent.",
+  },
+  {
+    id: "amber-gel",
+    name: "Amber Majesty",
+    type: "Shower Gel",
+    collection: "Amber Majesty",
+    theme: "amber",
+    price: 24.99,
+    image: amberGel,
+    description: "Warm and aromatic shower gel with amber resin and vanilla notes. Transforms your shower into a majestic, golden ritual.",
+  },
+  {
+    id: "amber-mist",
+    name: "Amber Majesty",
+    type: "Body Mist",
+    collection: "Amber Majesty",
+    theme: "amber",
+    price: 29.99,
+    image: amberMist,
+    description: "An enchanting body mist with warm amber and golden vanilla notes. Wraps you in a veil of majestic warmth and sophistication.",
+  },
 ];
 
 export const collections = [
   { name: "Rose Mirage", theme: "rose" as CollectionTheme, tagline: "Timeless Elegance" },
   { name: "Mango Desire", theme: "sage" as CollectionTheme, tagline: "Tropical Bliss" },
   { name: "Liberty Aura", theme: "teal" as CollectionTheme, tagline: "Ocean Freedom" },
+  { name: "Amber Majesty", theme: "amber" as CollectionTheme, tagline: "Golden Radiance" },
 ];

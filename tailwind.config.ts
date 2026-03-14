@@ -72,6 +72,11 @@ export default {
           light: "hsl(var(--teal-light))",
           deep: "hsl(var(--teal-deep))",
         },
+        amber: {
+          DEFAULT: "hsl(var(--amber))",
+          light: "hsl(var(--amber-light))",
+          deep: "hsl(var(--amber-deep))",
+        },
         cream: {
           DEFAULT: "hsl(var(--cream))",
           warm: "hsl(var(--cream-warm))",

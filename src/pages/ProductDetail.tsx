@@ -8,12 +8,14 @@ const themeBg: Record<CollectionTheme, string> = {
   rose: "bg-rose-light",
   sage: "bg-sage-light",
   teal: "bg-teal-light",
+  amber: "bg-amber-light",
 };
 
 const themeAccent: Record<CollectionTheme, string> = {
   rose: "bg-rose",
   sage: "bg-sage",
   teal: "bg-teal",
+  amber: "bg-amber",
 };
 
 const ProductDetail = () => {
@@ -69,6 +71,9 @@ const ProductDetail = () => {
             <img
               src={product.image}
               alt={`${product.name} ${product.type}`}
+              loading="eager"
+              decoding="async"
+              sizes="(max-width: 640px) 80vw, 320px"
               className="relative z-10 h-80 object-contain drop-shadow-xl"
             />
           </div>
@@ -135,6 +140,9 @@ const ProductDetail = () => {
                   <img
                     src={rp.image}
                     alt={rp.type}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="120px"
                     className="h-20 object-contain"
                   />
                   <span className="font-body text-xs text-foreground/70">{rp.type}</span>
