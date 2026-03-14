@@ -337,7 +337,7 @@ const FloatingBubbles = ({ count: defaultCount }: { count?: number }) => {
     }, 3000);
   }, []);
 
-  // Dodge: bubble flees from touch — only if NOT near a product card
+  // Dodge: bubble flees towards the nearest product card
   const dodgeBubble = useCallback((bubbleId: number, pointerX: number, pointerY: number) => {
     const bubble = bubblesData.current.find(b => b.id === bubbleId);
     if (!bubble || bubble.popped) return;
@@ -345,10 +345,29 @@ const FloatingBubbles = ({ count: defaultCount }: { count?: number }) => {
     // If near a product card, don't dodge — let the user pop it
     if (bubble.nearCard) return;
 
-    // Calculate flee direction — directly away from finger
-    const dx = bubble.x - pointerX;
-    const dy = bubble.y - pointerY;
-    const fleeAngle = Math.atan2(dy, dx);
+    // Find the closest product card
+    let closestCardX = window.innerWidth / 2;
+    let closestCardY = window.innerHeight / 2;
+    let minCardDist = Infinity;
+
+    for (const el of productCardRefs.values()) {
+      const rect = el.getBoundingClientRect();
+      const cardCX = rect.left + rect.width / 2;
+      const cardCY = rect.top + rect.height / 2;
+      
+      const dist = Math.sqrt((bubble.x - cardCX) ** 2 + (bubble.y - cardCY) ** 2);
+      if (dist < minCardDist) {
+        minCardDist = dist;
+        closestCardX = cardCX;
+        closestCardY = cardCY;
+      }
+    }
+
+    // Determine the ideal angle: straight towards the closest product card
+    let fleeAngle = Math.atan2(closestCardY - bubble.y, closestCardX - bubble.x);
+    
+    // Add a little randomness so it still feels like a playful, unpredictable bubble
+    fleeAngle += (Math.random() - 0.5) * 0.5;
 
     const dodgeDist = 120 + Math.random() * 80;
     const newX = bubble.x + Math.cos(fleeAngle) * dodgeDist;
@@ -363,8 +382,8 @@ const FloatingBubbles = ({ count: defaultCount }: { count?: number }) => {
     // Update the physics reference directly
     bubble.x = clampedX;
     bubble.y = clampedY;
-    bubble.vx = Math.cos(fleeAngle) * 2.0;
-    bubble.vy = Math.sin(fleeAngle) * 2.0;
+    bubble.vx = Math.cos(fleeAngle) * 3.0; // Slightly faster to reach the card
+    bubble.vy = Math.sin(fleeAngle) * 3.0;
   }, []);
 
   // Listen for pointer/touch proximity at document level
